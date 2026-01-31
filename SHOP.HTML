@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cementing Frame - Business Website</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navbar styles */
+        nav {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Mobile navbar */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #2c3e50;
+                padding: 1rem;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            nav ul li {
+                margin: 1rem 0;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* Animation for hero */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* About section */
+        .about {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Owner section */
+        .owner {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+        .owner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .owner-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .owner img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .owner-text {
+            max-width: 500px;
+            text-align: left;
+        }
+        .owner-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .owner-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Owner Gallery */
+        .owner-gallery {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .owner-gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .owner-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .owner-gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        .owner-gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Image Gallery */
+        .gallery {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Product Cards */
+        .products {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .products h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background-color: #f4f4f4;
+            border-radius: 5px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            margin-bottom: 1rem;
+        }
+        .card p {
+            margin-bottom: 1rem;
+        }
+
+        /* Testimonials (Happy Customers) */
+        .testimonials {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+        .testimonials h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .testimonial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial {
+            background-color: white;
+            border-radius: 5px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .testimonial:hover {
+            transform: translateY(-5px);
+        }
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        .testimonial .name {
+            font-weight: bold;
+        }
+        .stars {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Google Map Section */
+        .map {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .map h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        .map iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 5px;
+        }
+
+        /* Contact Form */
+        .contact {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        input, textarea {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        footer ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        footer ul li {
+            margin: 0 1rem;
+        }
+        footer ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .cards, .testimonial-cards {
+                grid-template-columns: 1fr;
+            }
+            .owner-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .owner-text {
+                text-align: center;
+            }
+            .map iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Responsive Navbar -->
+    <nav>
+        <div class="container">
+            <div class="logo">Cementing Frame</div>
+            <ul id="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#owner">Owner</a></li>
+                <li><a href="#owner-gallery">Owner Gallery</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#map">Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Animated Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Cementing Frame</h1>
+            <p>Your trusted partner in cementing solutions. Building strong foundations for the future.</p>
+            <a href="#about" class="btn">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>Cementing Frame is dedicated to providing high-quality cementing services for construction projects. With years of experience, we ensure durability and reliability in every frame we build. Our team of experts uses the latest techniques to deliver exceptional results tailored to your needs.</p>
+    </section>
+
+    <!-- Owner Section -->
+    <section id="owner" class="owner">
+        <h2>Meet the Owner</h2>
+        <div class="owner-content">
+            <img src="https://via.placeholder.com/200x200?text=Owner+Photo" alt="Owner Photo">
+            <div class="owner-text">
+                <h3>John Smith</h3>
+                <p>John Smith is the founder and owner of Cementing Frame. With over 20 years in the construction industry, John has built a reputation for excellence in cementing and framing services. His passion for quality craftsmanship and commitment to customer satisfaction drive our company's success. Under his leadership, Cementing Frame has completed numerous projects, earning trust and loyalty from clients across the region.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Owner Gallery -->
+    <section id="owner-gallery" class="owner-gallery">
+        <h2>Owner's Gallery</h2>
+        <div class="owner-gallery-grid">
+            <div class="owner-gallery-item"><img src="https://via.placeholder.com/300x200?text=Owner+Pic+1" alt="Owner Pic 1"></div>
+            <div class="owner-gallery-item"><img src="https://via.placeholder.com/300x200?text=Owner+Pic+2" alt="Owner Pic 2"></div>
+            <div class="owner-gallery-item"><img src="https://via.placeholder.com/300x200?text=Owner+Pic+3" alt="Owner Pic 3"></div>
+            <div class="owner-gallery-item"><img src="https://via.placeholder.com/300x200?text=Owner+Pic+4" alt="Owner Pic 4"></div>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <section id="gallery" class="gallery">
+        <h2>Our Work Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Project+1" alt="Project 1"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Project+2" alt="Project 2"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Project+3" alt="Project 3"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Project+4" alt="Project 4"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Project+5" alt="Project 5"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200?text=Project+6" alt="Project 6"></div>
+        </div>
+    </section>
+
+    <!-- Product Cards -->
+    <section id="products" class="products">
+        <h2>Our Products</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Cement Mix A</h3>
+                <p>High-strength cement mix for durable foundations. Ideal for large-scale projects.</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+            <div class="card">
+                <h3>Frame Kit B</h3>
+                <p>Pre-assembled frame kits for quick and easy installation. Saves time and labor.</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+            <div class="card">
+                <h3>Sealing Compound C</h3>
+                <p>Weather-resistant sealing compound to protect against moisture and wear.</p>
+                <a href="#" class="btn">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials (Happy Customers) -->
+    <section id="testimonials" class="testimonials">
+        <h2>Happy Customers</h2>
+        <div class="testimonial-cards">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Cementing Frame delivered exceptional quality on our construction project. Their cement mix held up perfectly under pressure!"</p>
+                <div class="name">- John Doe, Builder</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"Fast service and reliable products. Highly recommend for any framing needs."</p>
+                <div class="name">- Jane Smith, Contractor</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>"The team at Cementing Frame is professional and knowledgeable. Our foundation is stronger than ever."</p>
+                <div class="name">- Mike Johnson, Homeowner</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map Section -->
+    <section id="map" class="map">
+        <h2>Find Us</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.9537353153168!3d-37.816279742021665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf577d4a4c8b5b1!2
